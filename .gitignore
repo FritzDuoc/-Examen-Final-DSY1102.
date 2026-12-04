@@ -1,0 +1,27 @@
+# Compilación y dependencias (Maven / Gradle / Java)
+target/
+build/
+out/
+*.class
+*.jar
+*.war
+*.ear
+
+# IntelliJ IDEA y otros IDEs
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+
+# Logs y temporales
+*.log
+*.tmp
+~$*.docx
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
