@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox prefHeight="660" prefWidth="980" spacing="14" styleClass="root-pane"
+      stylesheets="@styles.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.puntografico.controller.MainController">
+    <padding><Insets top="20" right="22" bottom="20" left="22"/></padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="16">
+        <Label text="PuntoGráfico · Gestión de Trabajos" styleClass="header-title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="cantidadLabel" text="Trabajos: 0" styleClass="stat-pill"/>
+        <Label fx:id="totalLabel" text="Total: $0" styleClass="stat-pill"/>
+    </HBox>
+
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <TextField fx:id="buscarField" promptText="Buscar por código o cliente..." HBox.hgrow="ALWAYS"/>
+        <ComboBox fx:id="filtroTipoCombo" prefWidth="150"/>
+        <Button text="Nuevo trabajo" onAction="#nuevoTrabajo" styleClass="primary-btn"/>
+        <Button fx:id="editarButton" text="Editar" onAction="#editarTrabajo"/>
+        <Button fx:id="eliminarButton" text="Eliminar" onAction="#eliminarTrabajo" styleClass="danger-btn"/>
+    </HBox>
+
+    <TableView fx:id="trabajosTable" VBox.vgrow="ALWAYS">
+        <placeholder><Label text="No hay trabajos registrados."/></placeholder>
+        <columns>
+            <TableColumn fx:id="codigoColumn" prefWidth="105" text="Código"/>
+            <TableColumn fx:id="tipoColumn" prefWidth="105" text="Tipo"/>
+            <TableColumn fx:id="clienteColumn" prefWidth="200" text="Cliente"/>
+            <TableColumn fx:id="estadoColumn" prefWidth="135" text="Estado"/>
+            <TableColumn fx:id="detalleColumn" prefWidth="265" text="Especificación / Diseño"/>
+            <TableColumn fx:id="precioColumn" prefWidth="120" text="Precio"/>
+        </columns>
+    </TableView>
+
+    <Label fx:id="mensajeLabel" text="Listo." styleClass="status-bar" wrapText="true"/>
+</VBox>
