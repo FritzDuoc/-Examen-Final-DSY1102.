@@ -1,0 +1,60 @@
+.root-pane {
+    -fx-background-color: #ffffff;
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+    -fx-font-size: 13px;
+}
+
+.header-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0f172a;
+}
+
+.stat-pill {
+    -fx-background-color: #f0fdfa;
+    -fx-border-color: #99f6e4;
+    -fx-border-radius: 16;
+    -fx-background-radius: 16;
+    -fx-padding: 5 12;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0f766e;
+}
+
+.sub-panel {
+    -fx-background-color: #f8fafc;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 10;
+}
+
+.primary-btn {
+    -fx-background-color: #0f766e;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-padding: 7 14;
+}
+
+.danger-btn {
+    -fx-background-color: #be123c;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-padding: 7 14;
+}
+
+.error-label {
+    -fx-text-fill: #be123c;
+    -fx-font-weight: bold;
+}
+
+.status-bar {
+    -fx-text-fill: #475569;
+}
+
+/* Clases listas para distinguir filas por estado (I2) */
+.estado-espera { -fx-background-color: #f8fafc; }
+.estado-produccion { -fx-background-color: #fffbeb; }
+.estado-terminado { -fx-background-color: #ecfdf5; }
+.estado-entregado { -fx-background-color: #eff6ff; }

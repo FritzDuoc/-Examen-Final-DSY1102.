@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox prefWidth="520" spacing="12" styleClass="root-pane"
+      stylesheets="@styles.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.puntografico.controller.FormularioTrabajoController">
+    <padding><Insets top="18" right="20" bottom="18" left="20"/></padding>
+    <Label text="Ficha del Trabajo de Impresión" styleClass="header-title"/>
+
+    <GridPane hgap="10" vgap="8">
+        <Label text="Tipo:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <ComboBox fx:id="tipoCombo" prefWidth="280" promptText="Seleccione tipo" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+        <Label text="Código:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <TextField fx:id="codigoField" promptText="Ej: TAR-014, PEN-003 o POL-007" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+        <Label text="Descripción:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <TextField fx:id="descripcionField" promptText="Descripción obligatoria" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+        <Label text="Plazo (1 a 30 días):" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+        <TextField fx:id="plazoField" promptText="Número entero (1–30)" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+        <Label text="Estado:" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+        <ComboBox fx:id="estadoCombo" prefWidth="280" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+
+        <Label text="Cliente:" GridPane.columnIndex="0" GridPane.rowIndex="5"/>
+        <ComboBox fx:id="clienteCombo" prefWidth="280" promptText="Seleccione cliente" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+    </GridPane>
+
+    <CheckBox fx:id="nuevoClienteCheck" text="Registrar cliente nuevo en este momento"/>
+    <GridPane fx:id="nuevoClientePanel" hgap="10" vgap="8" styleClass="sub-panel">
+        <Label text="Nombre / Empresa:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <TextField fx:id="clienteNombreField" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+        <Label text="Teléfono (9 dígitos):" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <TextField fx:id="clienteTelefonoField" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+        <Label text="Correo (@):" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <TextField fx:id="clienteCorreoField" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+    </GridPane>
+
+    <GridPane fx:id="tarjetasCampos" hgap="10" vgap="8" styleClass="sub-panel">
+        <Label text="Cantidad (100–5.000):" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <TextField fx:id="cantidadTarjetasField" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+        <Label text="Papel:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <ComboBox fx:id="papelCombo" promptText="opalina o kraft" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+        <Label text="Personalización:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <TextField fx:id="personalizacionTarjetasField" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+    </GridPane>
+
+    <GridPane fx:id="pendonCampos" hgap="10" vgap="8" styleClass="sub-panel">
+        <Label text="Ancho m (0,5–3,0):" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <TextField fx:id="anchoPendonField" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+        <Label text="Alto m (0,5–5,0):" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <TextField fx:id="altoPendonField" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+    </GridPane>
+
+    <GridPane fx:id="poleraCampos" hgap="10" vgap="8" styleClass="sub-panel">
+        <Label text="Cantidad (1–100):" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <TextField fx:id="cantidadPoleraField" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+        <Label text="Tamaño estampado:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <ComboBox fx:id="tamanoEstampadoCombo" promptText="pequeño, mediano o grande" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+        <Label text="Personalización:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <TextField fx:id="personalizacionPoleraField" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+    </GridPane>
+
+    <Label fx:id="mensajeErrorLabel" styleClass="error-label" wrapText="true"/>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Cancelar" onAction="#cancelar"/>
+        <Button text="Guardar" onAction="#guardar" defaultButton="true" styleClass="primary-btn"/>
+    </HBox>
+</VBox>
